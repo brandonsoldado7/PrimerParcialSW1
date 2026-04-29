@@ -1,0 +1,35 @@
+<nav class="navbar-dashboard">
+
+  <div class="navbar-dashboard-brand">
+    <div class="brand-icon">
+      <img src="/assets/diagram.png" alt="Logo">
+    </div>
+    <span class="navbar-dashboard-brand-name">NeuroActivity</span>
+  </div>
+
+  <div class="navbar-dashboard-right">
+
+    <button class="btn-logout" (click)="onLogout()">
+      Log out
+    </button>
+
+    <div class="navbar-dashboard-divider"></div>
+
+    <div class="user-identity-group">
+
+      <div
+        class="nav-avatar"
+        [ngStyle]="{ 'background-color': avatarColor }"
+      >
+        {{ userInitials }}
+      </div>
+
+      <span class="nav-email">
+        {{ userEmail }}
+      </span>
+
+    </div>
+
+  </div>
+
+</nav>

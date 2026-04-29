@@ -1,0 +1,98 @@
+.profile-page {
+  width: 100%;
+}
+
+.section-title {
+  font-size: 31px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 24px 0;
+}
+
+.profile-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e8e4dc;
+  max-width: 800px;
+  padding: 35px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 26px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #f0ece4;
+}
+
+.avatar {
+  width: 79px;
+  height: 79px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.user-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+  text-align: center;
+}
+
+.badge {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 15px;
+  border-radius: 20px;
+}
+
+.badge-admin {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-func {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.profile-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0ece4;
+  gap: 16px;
+}
+
+.field-row:last-child {
+  border-bottom: none;
+}
+
+.field-label {
+  font-size: 14px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.field-value {
+  font-size: 15px;
+  color: #0f172a;
+  font-weight: 600;
+  text-align: right;
+}

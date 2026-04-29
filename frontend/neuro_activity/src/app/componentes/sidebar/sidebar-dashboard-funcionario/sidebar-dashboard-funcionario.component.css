@@ -1,0 +1,82 @@
+:host {
+  --blue-primary: #00A8FF;
+  --icon-default: #1a2a3a;
+  --border:       #e2e8f0;
+}
+
+.sidebar {
+  background: #fff;
+  border-radius: 10px;
+  border: 0.5px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  gap: 2px;
+  position: fixed;
+  top: 80px;
+  left: 16px;
+  width: 82px;
+  height: auto;
+  z-index: 100;
+  box-sizing: border-box;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.sidebar-item {
+  width: 62px;
+  height: 62px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  color: var(--icon-default);
+}
+
+/* ── Hover: sin fondo, solo icono y texto azul ── */
+.sidebar-item:hover:not(.active) {
+  background: transparent;
+  color: var(--blue-primary);
+}
+
+.sidebar-item:hover:not(.active) svg {
+  stroke: var(--blue-primary);
+}
+
+.sidebar-item:hover:not(.active) .sidebar-label {
+  color: var(--blue-primary);
+}
+
+/* ── Active: fondo azul, icono y texto blanco ── */
+.sidebar-item.active {
+  background: var(--blue-primary);
+  color: #ffffff;
+}
+
+.sidebar-item.active svg {
+  stroke: #ffffff;
+}
+
+.sidebar-item.active .sidebar-label {
+  color: #ffffff;
+}
+
+/* ── Estado por defecto ── */
+.sidebar-item svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+}
+
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 400;
+  color: currentColor;
+  text-align: center;
+  line-height: 1;
+  letter-spacing: -0.1px;
+}

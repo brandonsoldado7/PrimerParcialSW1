@@ -1,0 +1,31 @@
+<app-navbar-dashboard></app-navbar-dashboard>
+
+<div class="layout">
+  <app-sidebar-dashboard-funcionario
+    (profileToggle)="showProfile = $event"
+    (viewChange)="currentView = $event">
+  </app-sidebar-dashboard-funcionario>
+
+  <main class="main">
+
+    <!-- ── VISTA: DASHBOARD ── -->
+    <ng-container *ngIf="currentView === 'dashboard'">
+      <div class="dashboard-header">
+        <h1 class="section-title">Dashboard</h1>
+      </div>
+    </ng-container>
+
+    <!-- ── VISTA: ASISTENTE ── -->
+    <ng-container *ngIf="currentView === 'ai'">
+      <div class="dashboard-header">
+        <h1 class="section-title">Asistente</h1>
+      </div>
+    </ng-container>
+
+    <!-- ── VISTA: PERFIL ── -->
+    <ng-container *ngIf="currentView === 'profile'">
+      <app-profile-modal [visible]="true"></app-profile-modal>
+    </ng-container>
+
+  </main>
+</div>

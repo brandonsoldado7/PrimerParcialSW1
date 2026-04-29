@@ -1,0 +1,202 @@
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.editor-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.editor-body {
+  display: flex;
+  flex-direction: row;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Canvas area ──────────────────────────── */
+.canvas-area {
+  flex: 1;
+  position: relative;
+  background-color: #f8f8f6;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.18) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    20px 20px,
+    20px 20px;
+  overflow: hidden;
+}
+
+/* GoJS canvas fills the area */
+.diagram-div {
+  width: 100%;
+  height: 100%;
+}
+
+.diagram-div canvas {
+  outline: none;
+}
+
+/* ── Zoom / toolbar ───────────────────────── */
+.zoom-controls {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 10;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.09);
+}
+
+.zoom-divider {
+  height: 1px;
+  background: #e5e7eb;
+  margin: 2px 0;
+}
+
+.zoom-btn {
+  width: 34px;
+  height: 34px;
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #374151;
+  transition: background 0.12s, color 0.12s;
+}
+
+.zoom-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: #6b7280;
+  fill: none;
+  stroke-width: 2;
+}
+
+.zoom-btn:hover {
+  background: #f3f4f6;
+}
+
+.zoom-btn:hover svg {
+  stroke: #374151;
+}
+
+.zoom-btn--danger:hover {
+  background: #fef2f2;
+}
+
+.zoom-btn--danger:hover svg {
+  stroke: #dc2626;
+}
+
+/* ── Canvas hint bar ──────────────────────── */
+.canvas-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e5e7eb;
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 11.5px;
+  color: #6b7280;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  z-index: 10;
+}
+/* Añadir a project-editor.component.css */
+
+/* ── Barra de presencia (debajo de la navbar) ────────────────── */
+.presence-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 16px;
+  background: var(--toolbar-bg, #a7a4a4);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  min-height: 40px;
+}
+
+/* ── Banner modo lectura ─────────────────────────────────────── */
+.readonly-banner {
+  position: absolute;
+  bottom: 56px;          /* justo encima del zoom-controls */
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 20, 30, 0.82);
+  color: #e2e8f0;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.diagram-div {
+  position: relative;
+  z-index: 1;
+}
+
+.canvas-area {
+  position: relative;
+  overflow: hidden;
+}
+
+.diagram-div {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  pointer-events: all; /* ← agregar esto */
+}
+
+/* ── Cursores remotos estilo Figma ─────────────────────── */
+.cursor-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.remote-cursor {
+  position: absolute;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: left 0.05s linear, top 0.05s linear;
+}
+
+.cursor-label {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+  user-select: none;
+}

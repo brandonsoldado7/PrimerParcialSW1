@@ -1,0 +1,56 @@
+<div class="modal-overlay" *ngIf="show" (click)="closed.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    
+    <div class="modal-content">
+      <button class="modal-close" (click)="closed.emit()">✕</button>
+      
+      <div class="modal-header">
+        <p class="modal-subtitle">BIENVENIDO DE NUEVO</p>
+        <h2 class="modal-title">Inicia sesión</h2>
+      </div>
+
+      <div class="form-body">
+
+        <div class="form-group">
+          <label>Email</label>
+          <input 
+            type="email" 
+            [(ngModel)]="email"
+            (input)="clearError()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input 
+            type="password" 
+            [(ngModel)]="password"
+            (input)="clearError()"
+          />
+        </div>
+
+        <!-- 🔥 MENSAJE -->
+        <div *ngIf="errorMsg" class="error-msg">
+          {{ errorMsg }}
+        </div>
+
+        <button 
+          class="btn-modal-primary"
+          (click)="onLogin()"
+          [disabled]="loading"
+        >
+          {{ loading ? 'Verificando...' : 'INICIAR SESIÓN' }}
+        </button>
+
+      </div>
+
+      <p class="modal-footer-text">
+        ¿Aún no tienes cuenta?
+        <a href="#" (click)="onSwitchToRegister($event)">
+          Regístrate GRATIS
+        </a>
+      </p>
+
+    </div>
+  </div>
+</div>

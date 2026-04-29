@@ -1,0 +1,160 @@
+﻿<header class="top-navbar">
+  <!-- ── IZQUIERDA ──────────────────────────────────────────── -->
+  <div class="nav-left">
+    <button class="back-btn" *ngIf="!isReadOnly && !isGuest" (click)="goBack()">
+      &larr; Dashboard
+    </button>
+    <ng-container *ngIf="!isReadOnly">
+      <button class="nav-icon-btn" title="Nuevo" (click)="clearDiagram()">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" title="Undo" (click)="undo()" [disabled]="!canUndo">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor">
+          <path d="M9 14L4 9l5-5"/>
+          <path d="M4 9h10a5 5 0 0 1 0 10h-1"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" title="Redo" (click)="redo()" [disabled]="!canRedo">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor">
+          <path d="M15 14l5-5-5-5"/>
+          <path d="M20 9H10a5 5 0 0 0 0 10h1"/>
+        </svg>
+      </button>
+      <button class="nav-icon-btn" title="Guardar" (click)="save()" [disabled]="!hasChanges">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke="currentColor">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+      </button>
+    </ng-container>
+    <span class="readonly-badge" *ngIf="isReadOnly">
+      🔒 Solo lectura
+    </span>
+  </div>
+
+  <!-- ── CENTRO ──────────────────────────────────────────────── -->
+  <div class="nav-center">
+    <span class="project-label">Project</span>
+    <span class="project-name">{{ projectName }}</span>
+  </div>
+
+  <!-- ── DERECHA ─────────────────────────────────────────────── -->
+  <div class="nav-right">
+    <div class="avatars-area">
+      <app-collab-avatars
+        [diagramaId]="diagramaId"
+        [owner]="ownerUser">
+      </app-collab-avatars>
+    </div>
+    <div class="nav-divider"></div>
+
+    <!-- Compartir: solo el dueño -->
+    <button class="export-btn collab-btn-new" *ngIf="!isGuest" (click)="openCollabModal()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+        <polyline points="16 6 12 2 8 6"/>
+        <line x1="12" y1="2" x2="12" y2="15"/>
+      </svg>
+      Compartir
+      <span class="link-dot" [class.active]="linkActive"></span>
+    </button>
+
+    <button class="export-btn" (click)="exportImage()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      Export image
+    </button>
+
+    <button class="export-btn json-btn" *ngIf="!isReadOnly && !isGuest" (click)="openJsonModal()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polyline points="16 18 22 12 16 6"/>
+        <polyline points="8 6 2 12 8 18"/>
+      </svg>
+      JSON
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════ MODAL COLABORATIVO ═══════════════════ -->
+<div class="modal-overlay" *ngIf="showCollabModal" (click)="closeCollabModal()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <span class="modal-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+          <polyline points="16 6 12 2 8 6"/>
+          <line x1="12" y1="2" x2="12" y2="15"/>
+        </svg>
+        Link colaborativo
+      </span>
+      <button class="close-btn" (click)="closeCollabModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Activar link</span>
+          <span class="toggle-desc">Permite acceder al diagrama mediante un enlace compartido</span>
+        </div>
+        <button class="toggle-switch" [class.on]="linkActive" (click)="toggleLink()">
+          <span class="toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <span class="toggle-label">Modo edición</span>
+          <span class="toggle-desc">Si está desactivado, el acceso es solo lectura</span>
+        </div>
+        <button class="toggle-switch" [class.on]="!linkReadOnly"
+                [disabled]="!linkActive" (click)="toggleReadOnly()">
+          <span class="toggle-thumb"></span>
+        </button>
+      </div>
+      <div class="link-row" [class.disabled]="!linkActive">
+        <div class="link-box">
+          <span class="link-text">{{ linkActive ? collabLink : 'Activa el link para ver la URL' }}</span>
+        </div>
+        <button class="copy-btn" (click)="copyLink()" [disabled]="!linkActive">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          {{ copied ? '¡Copiado!' : 'Copiar' }}
+        </button>
+      </div>
+      <p class="modal-hint" *ngIf="linkActive && linkReadOnly">🔒 Los visitantes solo podrán ver el diagrama</p>
+      <p class="modal-hint" *ngIf="linkActive && !linkReadOnly">✏️ Los visitantes podrán editar el diagrama</p>
+      <p class="modal-hint warn" *ngIf="!linkActive">El link está desactivado. Actívalo para compartir.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MODAL JSON ═══════════════════ -->
+<div class="json-overlay" *ngIf="showJsonModal" (click)="closeJsonModal()">
+  <div class="json-modal" (click)="$event.stopPropagation()">
+    <div class="json-modal-header">
+      <span>Editor JSON</span>
+      <div class="header-right">
+        <span class="badge-valid" *ngIf="isJsonValid">✓ Válido</span>
+        <span class="badge-err"   *ngIf="!isJsonValid">✗ Error</span>
+        <button class="close-btn" (click)="closeJsonModal()">×</button>
+      </div>
+    </div>
+    <div class="json-modal-body">
+      <label>Edita el JSON del diagrama directamente</label>
+      <textarea [(ngModel)]="jsonContent" spellcheck="false"></textarea>
+      <span class="json-error" *ngIf="jsonError">{{ jsonError }}</span>
+    </div>
+    <div class="json-modal-footer">
+      <button class="btn-cancel" (click)="closeJsonModal()">Cancelar</button>
+      <button class="btn-apply" (click)="applyJson()" [disabled]="!isJsonValid">Aplicar</button>
+    </div>
+  </div>
+</div>

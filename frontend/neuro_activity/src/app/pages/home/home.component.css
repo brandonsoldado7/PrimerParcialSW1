@@ -1,0 +1,98 @@
+:host {
+  --blue-primary: #5b9bd5;
+  --blue-hover: #4a89c2;
+  --text-dark: #1a2a3a;
+  --text-mid: #4a5568;
+  --bg-white: #ffffff;
+  --shadow: 0 15px 45px rgba(91, 155, 213, 0.2);
+  --radius: 5px;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Reset y Contenedor Principal */
+.page-wrapper {
+  font-family: var(--font);
+  background: var(--bg-white);
+  overflow-x: hidden;
+}
+
+/* HERO SECTION */
+.hero {
+  min-height: calc(100vh - 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0px 9%; /* Margen ancho del 10% */
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 70px;
+  width: 100%;
+  max-width: 1400px;
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-tag {
+  color: #00A8FF;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: -20px;
+}
+
+.hero-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* Botones */
+.btn-create {
+  background: var(--blue-primary);
+  color: #fff;
+  border: none;
+  padding: 16px 32px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-create:hover {
+  background: var(--blue-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(91, 155, 213, 0.3);
+}
+
+/* Imagen y Animaciones */
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.floating-img {
+  max-width: 110%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  animation: float 6s ease-in-out infinite;
+}

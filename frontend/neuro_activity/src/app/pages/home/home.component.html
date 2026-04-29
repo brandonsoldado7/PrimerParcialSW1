@@ -1,0 +1,61 @@
+<div class="page-wrapper">
+
+  <app-navbar
+    (onLogin)="openLoginModal()"
+    (onRegister)="openRegisterModal()">
+  </app-navbar>
+
+  <main class="main-content">
+    
+    <section class="hero">
+      <div class="hero-container">
+        
+        <div class="hero-content">
+          <p class="hero-tag">LA EFICIENCIA ES IMPORTANTE</p>
+          <h1 class="hero-title">¡Aprovecha al máximo tu eficiencia!</h1>
+          <p class="hero-desc">
+            Tu eficiencia importa. Modelar y optimizar los flujos de trabajo de tu organización puede ser un desafío técnico complejo, 
+            por eso existe <strong>NeuroActivity</strong>. Mediante la <strong>asociación natural por voz y texto</strong>, permitimos que tus 
+            procesos cobren vida sin el esfuerzo del diseño manual, transformando tus palabras en diagramas dinámicos y profesionales al instante.
+          </p>
+
+          <p class="hero-desc">
+            Potenciamos el <strong>trabajo colaborativo</strong> en tiempo real, mientras nuestra <strong>IA avanzada</strong> analiza tus flujos 
+            para eliminar cuellos de botella y optimizar cada nodo de tu organización automáticamente. Todo esto respaldado por un 
+            <strong>asistente inteligente</strong> siempre disponiblel.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn-create" (click)="openRegisterModal()">
+              ¡Crea una cuenta GRATUITA!
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img 
+            src="https://placehold.co/600x400/e8f4fd/5b9bd5?text=NeuroActivity+Preview" 
+            alt="NeuroActivity Dashboard Preview" 
+            class="floating-img" 
+          />
+        </div>
+
+      </div>
+    </section>
+
+    <app-features></app-features>
+
+  </main>
+
+  <app-login-modal
+    [show]="showLoginModal"
+    (closed)="closeModals()"
+    (switchToRegister)="openRegisterModal()">
+  </app-login-modal>
+
+  <app-register-modal
+    [show]="showRegisterModal"
+    (closed)="closeModals()"
+    (switchToLogin)="openLoginModal()">
+  </app-register-modal>
+
+</div>

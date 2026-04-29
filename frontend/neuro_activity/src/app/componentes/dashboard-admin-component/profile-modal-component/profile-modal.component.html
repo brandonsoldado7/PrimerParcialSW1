@@ -1,0 +1,44 @@
+<div class="profile-page" *ngIf="visible">
+
+  <h1 class="section-title">Perfil</h1>
+
+  <div class="profile-card">
+
+    <div class="profile-header">
+      <div class="avatar" [style.background]="user?.avatar_color || '#00A8FF'">
+        {{ initials }}
+      </div>
+      <div class="user-name">{{ user?.nombre }} {{ user?.apellido_p }} {{ user?.apellido_m }}</div>
+      <span [class]="rolBadgeClass">{{ rolLabel }}</span>
+    </div>
+
+    <div class="profile-body">
+      <div class="field-row">
+        <span class="field-label">Correo electrónico</span>
+        <span class="field-value">{{ user?.email ?? '—' }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Nombre</span>
+        <span class="field-value">{{ user?.nombre ?? '—' }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Primer apellido</span>
+        <span class="field-value">{{ user?.apellido_p ?? '—' }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Segundo apellido</span>
+        <span class="field-value">{{ user?.apellido_m ?? '—' }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Rol</span>
+        <span class="field-value">{{ rolLabel }}</span>
+      </div>
+      <div class="field-row">
+        <span class="field-label">Miembro desde</span>
+        <span class="field-value">{{ createdAt }}</span>
+      </div>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,76 @@
+<div class="editor-wrapper">
+
+  <app-navbar-project-editor
+    [projectName]="projectName"
+    [canUndo]="canUndo"
+    [canRedo]="canRedo"
+    [hasChanges]="hasChanges"
+    [isReadOnly]="isReadOnly"
+    [isGuest]="isGuest"
+    [diagramJson]="diagramJson"
+    [collabLink]="collabLink"
+    [linkActive]="linkActive"
+    [diagramaId]="diagramaId"
+    [ownerUser]="ownerUser"
+    (clear)="clearDiagram()"
+    (undoEvent)="undo()"
+    (redoEvent)="redo()"
+    (saveEvent)="save()"
+    (exportEvent)="exportImage()"
+    (applyJsonEvent)="applyJson($event)"
+    (requestLinkEvent)="onRequestLink()"
+    (toggleLinkEvent)="onToggleLink($event)"
+    [linkReadOnly]="linkReadOnly"
+  ></app-navbar-project-editor>
+
+  <div class="editor-body">
+    <main class="canvas-area">
+
+      <div #diagramDiv class="diagram-div"></div>
+
+      <!-- Cursores remotos estilo Figma -->
+      <div class="cursor-layer">
+        <ng-container *ngFor="let cursor of remoteCursorList">
+          <div
+            class="remote-cursor"
+            *ngIf="cursor.nodeKey !== null"
+            [style.left.px]="getCursorScreenX(cursor)"
+            [style.top.px]="getCursorScreenY(cursor)"
+          >
+            <div class="cursor-label" [style.background]="cursor.avatarColor">
+              {{ cursor.nombre }}
+            </div>
+          </div>
+        </ng-container>
+      </div>
+
+      <div class="readonly-banner" *ngIf="isReadOnly">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+          <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        Modo solo lectura · cambios en tiempo real
+      </div>
+
+      <app-sidebar-project-editor
+        *ngIf="!isReadOnly"
+        [diagramJson]="diagramJson"
+        [diagramBase64]="diagramBase64"
+        (activateLink)="activateLinkingTool($event)"
+        (applyJsonFromIA)="applyJson($event)"
+        (requestSnapshot)="onRequestSnapshot()"
+      ></app-sidebar-project-editor>
+
+      <div class="zoom-controls">
+        <button (click)="zoomIn()">+</button>
+        <button (click)="zoomOut()">−</button>
+        <button (click)="zoomFit()">Fit</button>
+        <ng-container *ngIf="!isReadOnly">
+          <button (click)="undo()"           [disabled]="!canUndo">Undo</button>
+          <button (click)="redo()"           [disabled]="!canRedo">Redo</button>
+          <button (click)="deleteSelected()">Delete</button>
+        </ng-container>
+      </div>
+
+    </main>
+  </div>
+</div>

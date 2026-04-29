@@ -1,0 +1,256 @@
+.top-navbar {
+  height: 60px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  flex-shrink: 0;
+  z-index: 100;
+  position: relative;
+}
+
+/* ── IZQUIERDA ─────────────────────────────────────────────── */
+.nav-left { display: flex; align-items: center; gap: 4px; }
+
+.back-btn {
+  display: flex; align-items: center; gap: 4px;
+  background: #f0f1f1; border: none; cursor: pointer;
+  font-size: 15px; font-weight: 700; color: #374151;
+  padding: 7px 13px; border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.back-btn:hover { background: #00A8FF; color: #fff; }
+.back-btn svg { width: 21px; height: 21px; stroke: #374151; transition: stroke 0.2s ease; }
+.back-btn:hover svg { stroke: #fff; }
+
+.nav-icon-btn {
+  width: 34px; height: 34px; background: none; border: none;
+  cursor: pointer; border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-icon-btn:hover { background: #f3f4f6; }
+.nav-icon-btn svg { width: 17px; height: 17px; stroke: #6b7280; }
+.nav-icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.nav-icon-btn:disabled:hover { background: none; }
+
+/* ── CENTRO ────────────────────────────────────────────────── */
+.nav-center {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  text-align: center;
+}
+.project-label { display: block; font-size: 11px; color: #9ca3af; line-height: 1; }
+.project-name  { display: block; font-size: 15px; font-weight: 600; color: #111827; }
+
+/* ── DERECHA ───────────────────────────────────────────────── */
+.nav-right { display: flex; align-items: center; gap: 10px; }
+
+.avatars-area { display: flex; align-items: center; }
+
+.nav-divider {
+  width: 1px; height: 28px;
+  background: #e5e7eb; margin: 0 2px;
+}
+
+/* ── Badge solo lectura ────────────────────────────────────── */
+.readonly-badge {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: #94a3b8;
+  background: rgba(148,163,184,0.1);
+  border: 1px solid rgba(148,163,184,0.2);
+  border-radius: 20px; padding: 3px 10px;
+  pointer-events: none;
+}
+
+/* ── Botones export / json / compartir ─────────────────────── */
+.export-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: #00A8FF; color: #fff; border: none;
+  padding: 9px 14px; border-radius: 5px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  transition: background 0.15s;
+}
+.export-btn svg {
+  width: 15px; height: 15px;
+  stroke: #fff;
+  flex-shrink: 0;
+}
+.export-btn:hover { background: #0090e0; }
+
+.json-btn { background: #1e293b; }
+.json-btn:hover { background: #0f172a; }
+
+/* dot de estado en botón compartir */
+.collab-btn-new .link-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.collab-btn-new .link-dot.active {
+  background: #fff;
+  box-shadow: 0 0 5px rgba(255,255,255,0.7);
+}
+
+/* ── MODAL COLABORATIVO — tema blanco ──────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(3px);
+}
+.modal-box {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  width: 460px; max-width: 94vw;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+.modal-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; color: #111827;
+}
+.modal-title svg { stroke: #00A8FF; }
+
+.modal-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+.toggle-row {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 16px;
+}
+.toggle-info { display: flex; flex-direction: column; gap: 3px; }
+.toggle-label { font-size: 14px; font-weight: 500; color: #111827; }
+.toggle-desc  { font-size: 12px; color: #6b7280; max-width: 300px; line-height: 1.4; }
+
+.toggle-switch {
+  width: 44px; height: 24px; border-radius: 12px;
+  background: #d1d5db; border: none; cursor: pointer;
+  position: relative; flex-shrink: 0; transition: background 0.2s;
+}
+.toggle-switch.on { background: #00A8FF; }
+.toggle-switch:disabled { opacity: 0.4; cursor: not-allowed; }
+.toggle-thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #fff; transition: transform 0.2s; pointer-events: none;
+}
+.toggle-switch.on .toggle-thumb { transform: translateX(20px); }
+
+.link-row {
+  display: flex; gap: 8px; align-items: stretch;
+  transition: opacity 0.2s;
+}
+.link-row.disabled { opacity: 0.4; pointer-events: none; }
+
+.link-box {
+  flex: 1; background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px; padding: 9px 12px; overflow: hidden;
+}
+.link-text {
+  font-size: 12px; color: #6b7280; font-family: monospace;
+  white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; display: block;
+}
+
+.copy-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 0 16px; border-radius: 8px;
+  border: 1px solid rgba(0,168,255,0.4);
+  background: rgba(0,168,255,0.1);
+  color: #00A8FF; font-size: 13px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transition: background 0.15s;
+}
+.copy-btn svg { stroke: #00A8FF; }
+.copy-btn:hover:not(:disabled) { background: rgba(0,168,255,0.22); }
+.copy-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.modal-hint { font-size: 12px; color: #6b7280; margin: 0; line-height: 1.5; }
+.modal-hint.warn { color: #f59e0b; }
+
+.close-btn {
+  width: 30px; height: 30px; background: none; border: none;
+  cursor: pointer; border-radius: 6px;
+  font-size: 20px; line-height: 1; color: #6b7280;
+  display: flex; align-items: center; justify-content: center;
+}
+.close-btn:hover { background: #f3f4f6; }
+
+/* ── MODAL JSON ────────────────────────────────────────────── */
+.json-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 9999;
+}
+.json-modal {
+  background: #fff; border-radius: 12px;
+  border: 0.5px solid #e5e7eb;
+  width: 680px; max-width: 95vw;
+  display: flex; flex-direction: column;
+  overflow: hidden; max-height: 82vh;
+}
+.json-modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 0.5px solid #e5e7eb;
+  font-size: 15px; font-weight: 500; color: #111;
+  flex-shrink: 0;
+}
+.header-right { display: flex; align-items: center; gap: 8px; }
+
+.badge-valid {
+  font-size: 11px; padding: 3px 8px; border-radius: 20px;
+  background: #e6f4ea; color: #1a7f37;
+}
+.badge-err {
+  font-size: 11px; padding: 3px 8px; border-radius: 20px;
+  background: #fce8e8; color: #a32d2d;
+}
+
+.json-modal-body {
+  padding: 16px 18px; flex: 1; overflow: auto;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.json-modal-body label { font-size: 12px; color: #6b7280; }
+.json-modal-body textarea {
+  flex: 1; min-height: 340px;
+  font-family: monospace; font-size: 12px;
+  padding: 10px 12px; resize: vertical;
+  border: 0.5px solid #d1d5db; border-radius: 8px;
+  background: #f9fafb; color: #111; outline: none;
+}
+.json-modal-body textarea:focus {
+  border-color: #00A8FF;
+  box-shadow: 0 0 0 2px rgba(0,168,255,0.15);
+}
+.json-error { font-size: 12px; color: #dc2626; }
+
+.json-modal-footer {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 12px 18px;
+  border-top: 0.5px solid #e5e7eb;
+  flex-shrink: 0;
+}
+.btn-cancel {
+  background: none; border: 0.5px solid #d1d5db;
+  padding: 7px 14px; border-radius: 6px;
+  font-size: 13px; cursor: pointer; color: #111;
+}
+.btn-cancel:hover { background: #f3f4f6; }
+.btn-apply {
+  background: #00A8FF; color: #fff; border: none;
+  padding: 7px 16px; border-radius: 6px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.btn-apply:hover { background: #0090e0; }
+.btn-apply:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-apply:disabled:hover { background: #00A8FF; }

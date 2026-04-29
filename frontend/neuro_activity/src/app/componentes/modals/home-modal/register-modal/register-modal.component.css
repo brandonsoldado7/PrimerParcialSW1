@@ -1,0 +1,165 @@
+:host {
+  --blue-primary: #5b9bd5;
+  --blue-hover: #4a89c2;
+  --text-dark: #1a2a3a;
+  --text-mid: #4b5563;
+  --text-light: #9ca3af;
+  --bg-white: #ffffff;
+  --border-gray: #d1d5db;
+  --border-soft: #d0e4f5;
+  --font: 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  background: var(--bg-white);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.modal-content {
+  padding: 5px 40px;
+  position: relative;
+  font-family: var(--font);
+}
+
+/* 🔥 X DE CIERRE IGUAL AL LOGIN */
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  color: var(--text-light);
+  cursor: pointer;
+  width: 32px; /* Igual al login */
+  height: 32px; /* Igual al login */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.modal-close:hover {
+  background: #f3f4f6; /* El gris suave del login */
+  color: var(--text-dark);
+}
+
+/* 🔥 TÍTULO CENTRADO */
+.modal-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 25px;
+  text-align: center; /* Centrado */
+}
+
+.modal-title .highlight {
+  color: var(--blue-primary);
+}
+
+/* FORMULARIO Y CAJAS */
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 9px 16px; 
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-gray);
+  border-radius: 5px;
+  font-size: 1rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+  display: block;
+  appearance: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--blue-primary);
+  box-shadow: 0 0 0 4px rgba(91, 155, 213, 0.15);
+}
+
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.row {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+}
+
+.row .form-group {
+  flex: 1;
+}
+
+.btn-modal-primary {
+  width: 100%;
+  background: var(--blue-primary);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.2s;
+}
+
+.btn-modal-primary:hover {
+  background: var(--blue-hover);
+  transform: translateY(-1px);
+}
+
+.modal-footer-text {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: var(--text-mid);
+}
+
+.modal-footer-text a {
+  color: var(--blue-primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .row { flex-direction: column; gap: 0; }
+  .modal-content { padding: 30px 20px; }
+}

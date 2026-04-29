@@ -1,0 +1,99 @@
+<div class="modal-overlay" *ngIf="show" (click)="closed.emit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <button class="modal-close" (click)="closed.emit()">✕</button>
+
+      <h2 class="modal-title">
+        Crea tu cuenta <span class="highlight">GRATUITA</span>
+      </h2>
+
+      <form [formGroup]="form" (ngSubmit)="register()" class="registration-form">
+
+        <!-- NOMBRE -->
+        <div class="row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" formControlName="nombre" />
+            <p *ngIf="form.get('nombre')?.touched && form.get('nombre')?.invalid" style="color:red;">
+              Nombre requerido
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>Apellido Paterno</label>
+            <input type="text" formControlName="apellido_p" />
+            <p *ngIf="form.get('apellido_p')?.touched && form.get('apellido_p')?.invalid" style="color:red;">
+              Apellido requerido
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>Apellido Materno</label>
+            <input type="text" formControlName="apellido_m" />
+            <p *ngIf="form.get('apellido_m')?.touched && form.get('apellido_m')?.invalid" style="color:red;">
+              Apellido requerido
+            </p>
+          </div>
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" />
+          <p *ngIf="form.get('email')?.touched && form.get('email')?.invalid" style="color:red;">
+            Email inválido
+          </p>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="row">
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" formControlName="password" />
+            <p *ngIf="form.get('password')?.touched && form.get('password')?.invalid" style="color:red;">
+              Contraseña requerida
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label>Confirmar</label>
+            <input type="password" formControlName="confirmPassword" />
+          </div>
+        </div>
+
+        <!-- ERROR PASSWORD -->
+        <p *ngIf="!passwordsMatch() && form.get('confirmPassword')?.touched" style="color:red;">
+          Las contraseñas no coinciden
+        </p>
+
+        <!-- ROL -->
+        <div class="form-group">
+          <label>Rol</label>
+          <select formControlName="rol">
+            <option value="funcionario">Funcionario</option>
+            <option value="administrador">Administrador</option>
+          </select>
+        </div>
+
+        <!-- ERROR GENERAL -->
+        <p *ngIf="errorMsg" style="color:red;">
+          {{ errorMsg }}
+        </p>
+
+        <!-- BOTÓN (YA NO DESHABILITADO) -->
+        <button type="submit" class="btn-modal-primary">
+          {{ loading ? 'Registrando...' : 'CREAR CUENTA' }}
+        </button>
+
+      </form>
+
+      <p class="modal-footer-text">
+        ¿Ya tienes cuenta?
+        <a href="#" (click)="$event.preventDefault(); switchToLogin.emit()">
+          Inicia sesión
+        </a>
+      </p>
+
+    </div>
+  </div>
+</div>

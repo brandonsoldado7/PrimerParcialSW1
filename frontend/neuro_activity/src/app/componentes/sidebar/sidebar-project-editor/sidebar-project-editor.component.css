@@ -1,0 +1,288 @@
+:host {
+  --blue-primary: #00A8FF;
+  --icon-default: #1a2a3a;
+  --border: #e2e8f0;
+  display: block;
+  background: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none; /* ← solo este cambio */
+}
+
+.sidebar-shell {
+  display: flex;
+  height: 100%;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  pointer-events: none;
+}
+
+/* ── Nav rail ─────────────────────────────── */
+.nav-rail {
+  background: #fff;
+  border-radius: 10px;
+  border: 0.5px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 10px;
+  gap: 2px;
+  width: 82px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  align-self: flex-start;
+  margin: 16px 0 0 16px;
+  pointer-events: all;
+}
+
+.nav-item {
+  width: 62px;
+  height: 62px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  color: var(--icon-default);
+}
+
+.nav-item:hover {
+  background: transparent;
+  color: var(--blue-primary);
+}
+
+.nav-item:hover .nav-label {
+  color: var(--blue-primary);
+}
+
+.nav-item.active {
+  background: var(--blue-primary);
+  color: #ffffff;
+}
+
+.nav-item.active .nav-label {
+  color: #ffffff;
+}
+
+.nav-item.active:hover {
+  background: var(--blue-primary);
+  color: #ffffff;
+}
+
+.nav-item.active:hover .nav-label {
+  color: #ffffff;
+}
+
+.nav-item svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  fill: none;
+}
+
+.nav-label {
+  font-size: 10.5px;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* ── Smart nav button ─────────────────────── */
+.nav-item--smart {
+  margin-top: 8px;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+  width: 62px;
+}
+
+.nav-item--smart.active {
+  background: var(--blue-primary);
+  color: #ffffff;
+}
+.nav-item--smart:hover:not(.active) {
+  background: transparent;
+  color: #0f3460;
+}
+
+/* ── Items panel ─────────────────────────── */
+.items-panel {
+  width: 240px;
+  max-height: calc(100vh - 120px);
+  background: #ffffff;
+  border-radius: 12px;
+  border: 0.5px solid var(--border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin: 16px 0 0 12px;
+  overflow: hidden;
+  pointer-events: all;
+}
+
+.panel-header {
+  padding: 16px 16px 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.panel-grid {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.panel-grid::-webkit-scrollbar { width: 4px; }
+.panel-grid::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+
+/* ── Grid item (draggable nodes) ─────────── */
+.grid-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 8px;
+  border-radius: 8px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  cursor: grab;
+  transition: all 0.15s;
+  text-align: center;
+  user-select: none;
+}
+
+.grid-item:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.grid-item:active {
+  cursor: grabbing;
+  transform: scale(0.97);
+}
+
+/* ── Estado activo (seleccionado) ─────────── */
+.grid-item.active {
+  background: var(--blue-primary);
+  border-color: #0090d9;
+  border-style: solid;
+  transform: scale(1);
+}
+
+.grid-item.active:hover {
+  background: #0097e6;
+  border-color: #007bbf;
+}
+
+.grid-item.active .grid-item-label {
+  color: #ffffff;
+}
+
+/* SVG strokes → blanco cuando está activo */
+.grid-item.active svg line,
+.grid-item.active svg polyline,
+.grid-item.active svg polygon,
+.grid-item.active svg rect,
+.grid-item.active svg circle,
+.grid-item.active svg path,
+.grid-item.active svg ellipse {
+  stroke: #ffffff;
+}
+
+/* fills sólidos de color → blanco cuando está activo */
+.grid-item.active svg [fill="#2d4a6e"],
+.grid-item.active svg [fill="#443d3d"],
+.grid-item.active svg [fill="#28292a"],
+.grid-item.active svg [fill="#a0a8b0"],
+.grid-item.active svg [fill="#7a86c8"],
+.grid-item.active svg [fill="#4a4a8a"],
+.grid-item.active svg [fill="#1a2a3a"],
+.grid-item.active svg [fill="#c8dff0"],
+.grid-item.active svg [fill="#ecedf8"],
+.grid-item.active svg [fill="#ffffff"] {
+  fill: #ffffff;
+}
+
+/* fills transparentes / none → mantener */
+.grid-item.active svg [fill="none"],
+.grid-item.active svg [fill="transparent"] {
+  fill: none;
+}
+
+/* texto SVG */
+.grid-item.active svg text {
+  fill: #ffffff !important;
+}
+
+/* ── Relationship items (click, not drag) ── */
+.grid-item--link {
+  cursor: pointer;
+  border-style: dashed;
+  border-color: #c3dafe;
+  background: #f5f8ff;
+}
+
+.grid-item--link:hover {
+  background: #e0ecff;
+  border-color: #60a5fa;
+}
+
+.grid-item--link:active {
+  transform: scale(0.97);
+  cursor: pointer;
+}
+
+.grid-item--link.active {
+  border-style: solid;
+}
+
+/* Small "clic" badge */
+.link-badge {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  font-size: 8.5px;
+  font-weight: 600;
+  color: #3b82f6;
+  background: #dbeafe;
+  border-radius: 4px;
+  padding: 1px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.grid-item.active .link-badge {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* ── Item inner parts ─────────────────────── */
+.item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-item-label {
+  font-size: 11px;
+  color: #1f2937;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
